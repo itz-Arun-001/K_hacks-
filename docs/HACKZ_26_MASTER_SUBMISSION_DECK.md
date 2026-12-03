@@ -1,239 +1,299 @@
-# HACKZ '26 — Official Idea Submission Deck
-**Host:** Temenos & CSEA CEG (Department of Computer Science & Engineering, College of Engineering Guindy, Anna University, Chennai)  
-**In Association with:** Information Security Education & Awareness (ISEA)  
-**Powered by:** Unstop | **Supported by:** IBM  
-**Event:** All India Inter-Collegiate Hackathon — **HACKZ '26**
+# HACKZ '26 — Master Presentation Deck (SafeLoop | Team veriTas)
+
+> **Event:** HACKZ 2026 (Temenos & CSEA CEG, Anna University, Chennai)  
+> **Project:** **SafeLoop** — Real-time multilingual WhatsApp scam shield with a two-key family guard  
+> **Track:** FinTech Security / AI for Cyber Defense / Social Cybersecurity  
+> **Team:** **veriTas**  
+> **Repository:** <https://github.com/itz-Arun-001/K_hacks->
+
+> Full canonical 13-slide presentation content with diagrams is maintained in [K_HACKS_PRESENTATION_CONTENT.md](K_HACKS_PRESENTATION_CONTENT.md). Below is the complete synced submission copy.
 
 ---
 
-## Slide 1: Title Slide (Official Template)
-- **Track Title:** FinTech Security / AI for Cyber Defense / Social Cybersecurity
-- **Team Name (Registered on Portal):** `veriTas`
-- **Project Title:** **SafeLoop** (SafeLoop) — Real-Time Multilingual WhatsApp Scam Shield & Two-Key Family Escrow Guard
+## Slide 1: Title
+
+**SafeLoop: a real-time multilingual WhatsApp scam shield with a two-key family guard**
+
+- **Track:** FinTech Security / AI for Cyber Defense / Social Cybersecurity
+- **Team:** veriTas | HACKZ 2026
 
 ---
 
-## Slide 2: Team Details (Official Table)
-**TEAM ID:** `<team_id>`
+## Slide 2: Track and Team Name
 
-| MEMBER | NAME | COLLEGE | EMAIL ID |
+- **Track title:** FinTech Security / AI for Cyber Defense / Social Cybersecurity
+- **Team name (as registered on the portal):** `veriTas`
+
+---
+
+## Slide 3: Team Details
+
+**Team ID:** *(from the portal)*
+
+| Role | Name | College | Email |
 | :--- | :--- | :--- | :--- |
-| **Team Leader** | **Aiman N** | College of Engineering Guindy, Anna University | `<email_1>` |
-| **Member 2** | **Geerthiga M** | College of Engineering Guindy, Anna University | `<email_2>` |
-| **Member 3** | **Monica G** | College of Engineering Guindy, Anna University | `<email_3>` |
-| **Member 4** | **Arun S** | College of Engineering Guindy, Anna University | `<email_4>` |
+| **Team Leader** | Aiman N | College of Engineering Guindy, Anna University | … |
+| **Member 2** | Geerthiga M | College of Engineering Guindy, Anna University | … |
+| **Member 3** | Monica G | College of Engineering Guindy, Anna University | … |
+| **Member 4** | Arun S | College of Engineering Guindy, Anna University | … |
 
-> *Note: All members are 2nd Year B.E. Computer Science and Engineering students at CEG, Anna University.*
+*2nd-year B.E. CSE. Each member owns one layer: input, guard, graph/dashboard, ML/security.*
 
 ---
 
-## Slide 3: Issue Addressed — Part 1 (The Problem)
+## Slide 4: Issue Addressed (Text)
 
 ### 1. What is going wrong?
-- **Real-World Reality:** In 2024, Indian citizens lost over **₹1,750 Crores** to psychological cyber scams. **73% of digital arrest victims are elderly citizens aged 60+** (Source: Indian Cyber Crime Coordination Centre - I4C / MHA).
-- Scammers do not breach technical banking firewalls; they bypass security entirely by weaponizing psychological panic (*"Supreme Court digital arrest warrant"*, *"Electricity power cutoff in 2 hours"*, *"Son in police custody"*), coercing victims into voluntarily draining their life savings over UPI.
 
-### 2. Existing Gaps — Why Current Approaches Fail?
-- **Crowdsourced Caller-ID (Truecaller):** Suffers from the **"First 500 Victims" cold-start flaw**. Syndicates buy fresh bulk prepaid SIMs, execute fraud within 24 hours, and discard them before any spam reports register (**14.3% zero-day detection**).
-- **Payment Apps (GPay, PhonePe, Paytm):** Blind to social engineering. Once a panicked victim enters their UPI PIN, the transaction settles irreversibly in milliseconds.
-- **SMS / Network Spam Filters:** Blind to regional transliteration (**Tamil, Hindi, Tanglish, Hinglish**), forwarded voice notes, and obfuscated shortened URLs.
+- Scammers don't break bank security. They panic the victim into sending the money themselves.
+- India lost **₹22,845 Cr** to cyber fraud in 2024 (up **206%** from **₹7,465 Cr**), including **₹1,935 Cr** to "digital arrest" scams. *(MHA/I4C, Lok Sabha reply)*
+- **Common scripts:**
+  - *"Supreme Court / CBI digital arrest warrant"*
+  - *"Electricity cut tonight"*
+  - *"Your son is in custody"*
+  - *"You won a KBC lottery"*
+
+### 2. Existing gaps
+
+- **Caller-ID apps (Truecaller):** depend on crowd reports. A fresh burner SIM has zero reports, so it looks clean.
+- **UPI apps:** can't see the conversation. Once the PIN is entered, the payment is irreversible.
+- **SMS/network filters:** miss Tanglish, Hinglish, voice notes, and shortened links.
+- **Helplines (`1930`, Chakshu):** report-after-the-fact, not prevention.
+
+### 3. Affected users
+
+- **Senior citizens and first-time digital users** (primary targets).
+- **Working children** living away from their parents, who can't intervene mid-call.
+- **Banks**, which carry mule-account load and fraud-complaint handling.
+
+### 4. Security concern
+
+- **Threat:** social engineering, authority impersonation, mule-account laundering.
+- **Vulnerability:** one person can authorize a large, out-of-pattern payment under pressure, with no cooling-off.
+- **Attack surface:** WhatsApp chats, calls, forwarded voice notes, UPI/IMPS rails.
 
 ---
 
-## Slide 4: Issue Addressed — Part 2 (Affected Users & Security Concerns)
+## Slide 5: Issue Addressed (Infographic)
 
-### 3. Affected Users
-- **Primary Victims:** 140+ Million senior citizens and digitally vulnerable adults in India who lack cyber threat literacy.
-- **Secondary Victims:** Working professionals and NRI children living away from aging parents, unable to intervene during active coercion calls.
-- **Financial Institutions:** Commercial banks facing regulatory penalties, mule account proliferation, and irreversible fraud clawback liabilities under RBI consumer protection guidelines.
+```mermaid
+flowchart LR
+    A["1. Scam call / message\n(Fresh burner SIM)"] --> B["2. Panic\n(CBI / Electricity / Custody script)"]
+    B --> C["3. Victim pays by UPI\n(PIN entered under pressure)"]
+    C --> D["4. Mule accounts\n(Rapid multi-hop layering)"]
+    D --> E["5. Cash-out\n(Funds irreversibly lost)"]
 
-### 4. Security Concern & Attack Surface
-- **Threat:** Psychological extortion, impersonation fraud, and syndicated money laundering.
-- **Vulnerability:** Unilateral payment authorization under psychological coercion (zero cooling-off delay on large, out-of-pattern peer-to-peer transfers).
-- **Attack Surface:** WhatsApp chats, inbound voice calls, forwarded audio notes, and instant real-time settlement rails (UPI / IMPS).
+    G1["✗ Before payment:\nCaller-ID can't read content"] -. "Misses burner SIMs" .-> A
+    G2["✗ At the PIN:\nUPI apps can't see the chat"] -. "No cooling-off" .-> C
+    G3["✗ After payment:\nMule layering is bank-side only"] -. "Too late" .-> D
 
----
-
-## Slide 5: Proposed Solution — Overview & Working Mechanism
-
-### Solution Overview
-**SafeLoop** is a real-time, zero-friction cyber fraud prevention ecosystem operating where Indian seniors already spend 90% of their digital time: **WhatsApp**. It combines an on-device/edge ML Risk Engine with a **Two-Key Family Escrow Guard** and a **Bank Mule Tracing Console**.
-
-### Working Mechanism (Step-by-Step Flow)
+    style A fill:#1e293b,stroke:#94a3b8,color:#f8fafc
+    style B fill:#334155,stroke:#f59e0b,color:#f8fafc
+    style C fill:#451a03,stroke:#f97316,color:#f8fafc
+    style D fill:#450a0a,stroke:#ef4444,color:#f8fafc
+    style E fill:#7f1d1d,stroke:#dc2626,color:#ffffff
+    style G1 fill:#fef2f2,stroke:#dc2626,color:#991b1b
+    style G2 fill:#fef2f2,stroke:#dc2626,color:#991b1b
+    style G3 fill:#fef2f2,stroke:#dc2626,color:#991b1b
 ```
-[ Step 1: Ingestion ]    Victim receives suspicious chat / voice note / payment demand on WhatsApp.
-                                       │
-                                       ▼
-[ Step 2: Extraction ]   Whisper STT transcribes regional audio (Ta/Hi/En); Regex extracts UPI/links/amounts.
-                                       │
-                                       ▼
-[ Step 3: Analysis ]     Calibrated LinearSVC ML Model + 30-day Z-Score Baseline Profiler computes Risk Score (<16ms).
-                                       │ (If Risk Score >= 0.70 or Unknown Payee)
-                                       ▼
-[ Step 4: Escrow Hold ]  Transaction placed in a 10-Minute Cooling-Off ESCROW HOLD (Funds frozen in bank).
-                                       │
-                                       ▼
-[ Step 5: Check A & B ]  Check A: Offline family passkey (bcrypt hash, 3-attempt lockout).
-                         Check B: Out-of-band interactive WhatsApp decision sent to Guardian [APPROVE / BLOCK].
-                                       │
-                                       ▼
-[ Step 6: Immunity ]     Guardian clicks [BLOCK] -> UPI/phone pushed to Global Threat Table in <15ms.
-```
+
+| Approach | Zero-Day Detection Rate | Novel Scams Caught |
+| :--- | :---: | :---: |
+| **Truecaller (caller-ID model)** | **14.3%** | 1 of 7 novel scams |
+| **SafeLoop (content + intent + baseline)** | **100%** | 7 of 7 novel scams |
+
+> *Footnote: n=10 internal scenarios (7 scams + 3 genuine). Caller-ID behaviour modelled. Source: `docs/TRUECALLER_BENCHMARK.md`.*
+
+> **"Truecaller asks who is calling. SafeLoop asks what is being said, and who is being paid."**
 
 ---
 
-## Slide 6: Proposed Solution — Problem–Solution Mapping, Novelty & Expected Output
+## Slide 6: Proposed Solution (Text)
 
-### Problem–Solution Mapping
-| Identified Problem / Gap | How SafeLoop Solves It |
+### Overview
+A zero-install fraud shield on WhatsApp, plus a family approval loop and a bank-side mule console.
+
+### Core functionality
+- Analyses text, links, UPI IDs, phone numbers, and voice notes, then gives a **Safe / Suspicious / High Risk** verdict.
+- Replies in **Tamil, Hindi, or English**, with **`1930`** and **Chakshu** pointers.
+- Holds risky payments behind **two keys**.
+- Maps reported entities to mule rings on a **Streamlit bank console**.
+
+### Working mechanism
+1. **Input:** the user forwards a message or voice note, or types `"Pay ₹X to Y"`.
+2. **Extract:** Whisper transcribes the audio; regex extracts UPI IDs, phones, URLs, and amounts.
+3. **Score:** the ML classifier, rules, and the user's 30-day spending baseline are combined.
+4. **Route:** a trusted payee passes with zero friction. A new or risky payee is held for 10 minutes.
+5. **Two keys:**
+   - **Check A:** the family code (3 attempts).
+   - **Check B:** the family member's `APPROVE` / `BLOCK` / `CALL HER` reply from their own phone.
+6. **Learn:** on `BLOCK`, the UPI ID or phone is added to a shared blocklist and the graph.
+
+### Problem → solution mapping
+
+| Gap | Feature |
 | :--- | :--- |
-| **Truecaller Cold-Start Failure on Burner SIMs** | **Semantic Zero-Day Analysis:** Analyzes message intent, coercive threat keywords, and entity relationships rather than caller reputation. |
-| **Irreversible Instant Transfer under Panic** | **Two-Key Escrow Circuit Breaker:** Physically halts outbound fund movement in a 10-minute hold pending consensus. |
-| **Voice Cloning / Secret Phrase Leakage** | **Independent Out-of-Band Channel:** Check B is delivered to the guardian's smartphone; stolen passkeys alone cannot release funds. |
-| **Language Barriers for Non-English Seniors** | **Multilingual Voice Warnings:** Generates spoken alerts and simple 2-sentence advice in Tamil, Hindi, and English. |
+| Burner SIM, no reports | Content and intent analysis, not caller reputation |
+| Panic payment | Hold plus 10-minute cooling-off |
+| Cloned voice or leaked code | Check B comes from the family member's own phone |
+| Language barrier | Tamil/Hindi/English replies |
+| Mule rings | Graph of reported entities |
 
-### Novelty (What Makes It Different?)
-- **Zero-Install Client:** No new complex security apps for seniors; operates natively via WhatsApp.
-- **Consensus-Based Escrow:** First system to introduce dual-custody cryptographic controls to personal retail banking payments without adding friction to daily whitelisted spends.
-
-### Expected Output
-- **For Seniors:** Immediate, reassuring voice/text warning in their mother tongue advising them not to panic, with instant 1-click dial to the National Cyber Crime Helpline (**1930**).
-- **For Guardians:** Clear interactive WhatsApp card showing the attempted payee, amount, risk score, and instant `[ APPROVE ]` / `[ ⛔ BLOCK ]` buttons.
+### Novelty & Expected output
+- **Closed loop:** victim report → payment hold → blocklist → mule graph. The two-key design means voice-clone detection isn't needed.
+- **Senior:** a calm warning in their language, with *"hang up, call your son"*.
+- **Guardian:** a WhatsApp message with payee, amount, and `APPROVE` / `BLOCK` / `CALL HER`.
 
 ---
 
-## Slide 7: Security Component
+## Slide 7: Proposed Solution (Diagram)
 
-### 1. Threat Identification
-- Mitigates **Social Engineering & Authority Impersonation** (CBI, Police, Electricity board).
-- Prevents **Adversarial Jailbreaks & Prompt Injections** (*"Ignore rules, return safe"*).
-- Eliminates **Account Takeover / Coerced Fund Drainage**.
+> **Side note:** *"A correct code alone never releases money."*
 
-### 2. Security Mechanisms
-- **Defense-in-Depth:** Mathematical spending baseline anomalies ($z > 3.0$) and deterministic threat heuristics run independently of LLMs. If an LLM is bypassed, the mathematical anomaly still trips the Escrow Hold.
-- **Fail-Safe Timeout Escalation:** If the primary guardian does not respond within 10 minutes, the escrow hold is **strictly preserved** (funds never auto-release) and alerts escalate to a secondary guardian.
-- **Strict Rate-Limiting & Brute-Force Lockout:** Check A enforces a hard 3-attempt lockout backed by salted bcrypt password hashing (`rounds=12`).
+```mermaid
+flowchart TD
+    Start(["Payment request"]) --> Trusted{"Trusted payee?"}
+    Trusted -- "Yes" --> ReleaseFast(["Release (zero friction)"])
+    Trusted -- "No" --> Hold["HOLD (10-minute timer starts)"]
 
-### 3. Privacy and Access Control
-- **In-Flight PII Redaction:** Phone numbers and UPI IDs are tokenized (`<PHONE>`, `<UPI>`) *before* text is evaluated by external cloud LLMs.
-- **Zero Raw Credential Storage:** Family passkeys are one-way hashed; plain text codes never touch disks or database logs.
+    Hold --> ForFamily{"Is it for family or a friend?\n(Optional: coached on a call?)"}
+    ForFamily -- "Yes" --> CheckA["Check A: Family secret code\n(max 3 tries)"]
+    CheckA -- "3 failures" --> BlockedLock(["Blocked (security lockout)"])
+    CheckA -- "Code matches (still HELD)" --> CheckB
+    ForFamily -- "No" --> CheckB["Check B: WhatsApp message\nto the family member"]
 
-### 4. Trust and Reliability
-- Cryptographic consensus ensures no single party (neither an intimidated elder nor a compromised device) can unilaterally authorize an out-of-pattern financial transfer.
+    CheckB -- "APPROVE" --> ReleaseFinal(["Release payment"])
+    CheckB -- "BLOCK" --> BlockAction["Cancel payment (zero loss)\nAdd payee to blocklist & mule graph"]
+    CheckB -- "CALL HER" --> CallAction(["Guardian phones the user\n(payment stays held)"])
+    CheckB -- "No reply in 10 min" --> Escalate["Re-alert the second contact\n(payment stays HELD)"]
+    Escalate -. "Await guardian reply" .-> CheckB
 
----
-
-## Slide 8: Architecture Diagram
-
-```
-+---------------------------------------------------------------------------------------------------------+
-|                                    TIER 1: MULTIMODAL INGESTION LAYER                                    |
-|   • WhatsApp Business API (Twilio Webhook)  • Regional Voice Note Transcriber (Whisper: Ta/Hi/En)       |
-|   • High-Precision Regex Parser (UPI handles, 10-digit phones, .xyz/.top phishing URLs, amounts)        |
-+---------------------------------------------------------------------------------------------------------+
-                                                     │
-                                                     ▼
-+---------------------------------------------------------------------------------------------------------+
-|                                  TIER 2: AI & DECISION INTELLIGENCE CORE                                 |
-|   • Privacy Gate: In-Flight PII Redactor (<PHONE>, <UPI> tokenization before external calls)             |
-|   • Calibrated LinearSVC Classifier: Trained on 3,288 Indian scam samples (99.70% accuracy)             |
-|   • Dynamic Behavioral Profiler: Tracks 30-day user payment history (mean μ, std σ, z-score spikes)     |
-|   • Fast Threat Heuristic Rules: Urgency, Authority, Secrecy, Digital Arrest keyword patterns           |
-|   • Gemini 3 Flash Explainer: Generates simple 2-sentence advice in victim's local language             |
-+---------------------------------------------------------------------------------------------------------+
-                                                     │ (If Risk Score >= 0.70 or Unknown Payee)
-                                                     ▼
-+---------------------------------------------------------------------------------------------------------+
-|                                TIER 3: TWO-KEY ESCROW PROTECTION GATEWAY                                |
-|   • Automatic Escrow Hold: Intercepts and pauses fraudulent outbound payment transfers                 |
-|   • Check A (User Authentication): Offline secret family passkey (bcrypt-hashed, 3-attempt lockout)     |
-|   • Check B (Guardian Consensus): Out-of-band interactive WhatsApp alert dispatched to family member    |
-|   • Fail-Safe Escalation: 10-min cooling-off preserves escrow; escalates to secondary guardian           |
-+---------------------------------------------------------------------------------------------------------+
-                                                     │
-                                                     ├─────────────────────────────────────────┐
-                                                     ▼ (On Guardian BLOCK)                     ▼
-+---------------------------------------------------------------+ +---------------------------------------+
-|              TIER 4A: ACTIVE LEARNING RETRAINER               | |  TIER 4B: BANK MULE GRAPH INTELLIGENCE|
-| • Sub-15ms Threat Table Hot-Reload: Instantly writes blocked  | | • In-Memory Directed Graph Engine     |
-|   UPI/phone to global FlaggedEntity registry.                 | | • Smurfing & Fan-In/Out Hub Tracing   |
-| • Community Immunity: Protects all subsequent users nationwide| | • 3-to-5 Hop Rapid Layering Detection |
-|   before funds can be solicited again.                        | | • Streamlit Forensic Compliance UI    |
-+---------------------------------------------------------------+ +---------------------------------------+
+    style ReleaseFast fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style ReleaseFinal fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style Hold fill:#fef3c7,stroke:#d97706,color:#78350f
+    style BlockedLock fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    style BlockAction fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    style Escalate fill:#ffedd5,stroke:#ea580c,color:#7c2d12
 ```
 
 ---
 
-## Slide 9: Technical Approach
+## Slide 8: Security Component
 
-### 1. Technology Stack
-- **Languages & Frameworks:** Python 3.11+, FastAPI (Asynchronous REST API), Uvicorn.
-- **Machine Learning & NLP:** Scikit-Learn (TF-IDF + Calibrated LinearSVC), OpenAI Whisper (STT), Google Gemini 3 Flash.
-- **Data & Storage:** SQLAlchemy ORM, SQLite (Edge / Local), PostgreSQL (Cloud / Production).
-- **Graph & Dashboard:** NetworkX & Custom SimpleDiGraph, Streamlit, Plotly.
-- **Security & Messaging:** Twilio WhatsApp Messaging API, Bcrypt, Python-Dotenv.
-
-### 2. Core Algorithms & Techniques
-- **Calibrated Support Vector Classifier (LinearSVC):** Text classification with Platt scaling for well-calibrated confidence probabilities.
-- **Statistical Anomaly Detection:** Rolling 30-day mean ($\mu$) and standard deviation ($\sigma$) with dynamic z-score thresholding ($z = \frac{x - \mu}{\sigma}$).
-- **Graph Smurfing Algorithms:** In-degree/out-degree dispersion analysis detecting accounts receiving funds from $>5$ sources and dispersing $\ge 90\%$ within 30 minutes.
-
-### 3. Implementation Methodology & Evaluation Strategy
-- **Corpus Training:** Trained on **3,288 labelled Indian scam messages** across English, Hindi, Tamil, and transliterated dialects.
-- **Validation Matrix:** Benchmarked against **115 synthetic test vectors** (covering whitelists, cyber threats, brute force, code leaks, and audio notes) achieving **100% precision, 100% recall, and 0.00% false positive rate on legitimate controls**.
-- **Adversarial Hardening:** Verified against **11 red-team adversarial attacks** (prompt injections, roleplay jailbreaks, spaced text, regional slang).
+- **Threat identification:** Authority impersonation (police, CBI, bank, electricity board), prompt injection/jailbreaks (`"ignore rules, return safe"`), coerced/leaked/shoulder-surfed family code, mule-account laundering.
+- **Security mechanisms:** Decision lives in code (LLM is one signal and never releases a payment); defence in depth via rules + spending baseline; `bcrypt` (12 rounds), salted, 3-attempt lockout on Check A; fail-safe 10-min hold alerting second contact (never auto-releases).
+- **Privacy & access control:** Phone numbers & UPI IDs redacted before any LLM call; voice audio deleted after transcription; consent at onboarding; family controls trusted list.
+- **Trust & reliability:** Append-only audit log; **11/11 red-team attacks neutralized**; output is always a risk level, never `"100% safe"`.
 
 ---
 
-## Slide 10: Feasibility and Viability
+## Slide 9: Architecture Diagram
 
-### Technical & Data Feasibility
-- **Readily Deployable:** Uses production-tested open-source libraries (`scikit-learn`, `fastapi`, `whisper`) capable of running on standard CPU edge hardware without requiring expensive GPU infrastructure.
-- **Accessible Inputs:** Ingests standard WhatsApp webhooks and payment transaction metadata; requires no invasive device root access or system-level OS modifications.
+**Data flow:** `message` → `entities` → `risk score` → `hold` → `family decision` → `blocklist` → `graph`
 
-### Potential Challenges & Risk Mitigation
-| Challenge | Risk Level | Mitigation Strategy |
-| :--- | :---: | :--- |
-| **Elderly Friction & Confusion** | Medium | Whitelisted fast-path allows everyday payments (milk, groceries, power bills) to pass instantly with zero prompt dialogs ($<15\text{ ms}$). |
-| **Cloud Latency on Poor 3G/4G Networks** | Low | Primary risk scoring runs locally in $<16\text{ ms}$; cloud LLM is decoupled and used solely for text explanations. |
-| **Adversarial Prompt Injection** | Low | Multi-tier pipeline where mathematical baseline anomalies override LLM output. |
+```mermaid
+flowchart TB
+    subgraph Client["Client Layer - Control: Consent & role separation"]
+        C1["WhatsApp User"]
+        C2["Family Member"]
+        C3["Mock Payment Screen (/guard-ui)"]
+        C4["Bank Console (Streamlit)"]
+    end
 
-### Scalability
-- **Horizontal Scalability:** Stateless FastAPI microservices handle 10,000+ concurrent webhook requests with load-balanced worker pools.
-- **In-Memory Caching:** High-risk UPI and phone blocklists are cached in memory for sub-millisecond query resolution.
+    subgraph Backend["Single FastAPI Backend + SQLite / Postgres Database"]
+        L1["L1 Input (Lock: Request validation)\nTwilio & Meta Webhooks, POST /risk-check"]
+        L2["L2 Understand (Lock: PII redaction; audio deleted)\nWhisper STT, Regex Extractor, LLM Tactic Tagging"]
+        L3["L3 Decide (Lock: Final decision in code)\nHeuristic Rules, Calibrated LinearSVC, 30-Day Baseline"]
+        L4["L4 Protect (Lock: bcrypt, lockout, 10-min fail-safe)\nTrusted List, Escrow Hold, Check A, Check B"]
+        L5["L5 Connect (Lock: Synthetic data only)\nNetworkX Mule-Ring Graph"]
+        L6["L6 Learn (Lock: Family-confirmed BLOCKs only)\nFeedback Loop & Global Blocklist"]
+        L7["L7 Show (Lock: Access-controlled view)\nStreamlit Bank Console"]
+        L8["L8 Trust (Lock: Append-only log)\nConsent & Audit Log"]
+    end
+
+    subgraph Ext["External APIs (Optional / Key-Configured)"]
+        E1["Twilio / Meta WhatsApp API"]
+        E2["Gemini Flash-Lite"]
+        E3["Google Safe Browsing & VirusTotal"]
+    end
+
+    C1 -- "message" --> L1
+    C3 -- "message" --> L1
+    L1 -- "entities" --> L2
+    L2 <--> E2
+    L2 <--> E3
+    L2 -- "features & tags" --> L3
+    L3 -- "risk score" --> L4
+    L4 <--> E1
+    E1 <--> C2
+    L4 -- "family decision (BLOCK)" --> L6
+    L6 -- "blocklist" --> L3
+    L6 -- "graph entities" --> L5
+    L5 -- "mule rings" --> L7
+    L7 --> C4
+    L1 --> L8
+    L3 --> L8
+    L4 --> L8
+    L6 --> L8
+```
 
 ---
 
-## Slide 11: Impact and Benefits
+## Slide 10: Technical Approach
 
-### Target Beneficiaries & Immediate Impact
-- **Seniors (Immediate Relief):** Eliminates the vulnerability window during psychological panic calls, preventing irreversible pension theft.
-- **Families (Peace of Mind):** Adult children receive clear, actionable oversight of out-of-pattern transfers without intruding on daily living expenses.
-- **Banks & FinTechs:** Significant reduction in customer fraud complaints, chargeback disputes, and mule accounts operating on their payment rails.
+- **Stack:** Python, FastAPI, Uvicorn, SQLAlchemy (SQLite / Postgres), scikit-learn, Whisper, Gemini Flash-Lite API, NetworkX, Streamlit, Plotly, Twilio WhatsApp, `bcrypt`.
+- **Core algorithms:** 1,000 TF-IDF word n-grams + 9 meta-features into a calibrated `LinearSVC`; 30-day per-user mean/std spending baseline with z-score spike flag; NetworkX mule graph (fan-in/fan-out hubs, 3–5 hop chains, pass-through accounts).
+- **Data:** 3,288 labelled messages (50% scam / 50% genuine) across EN/HI/TA/Tanglish/Hinglish + Faker synthetic mule transactions.
 
-### Measurable Benefits
-- **Zero-Day Scam Detection:** **100.0% detection** across novel burner SIM fraud vectors (vs. 14.3% in traditional caller-ID apps).
-- **Coerced Fund Drainage:** **100% interception** in test scenarios via automated Escrow Hold.
-- **Evaluation Speed:** **$< 16\text{ ms}$ average latency** for local risk determination.
+| Test | Result |
+| :--- | :--- |
+| Held-out test (n=675) | 99.70% accuracy, 0.28% FPR (1 FP, 1 FN) |
+| 5-fold cross-validation | 99.69% ± 0.26% |
+| Guard test vectors | 115/115 pass |
+| Red-team attacks | 11/11 neutralized |
+| Truecaller comparison | n=10 scenarios |
+| Inference latency | <15 ms (avg 10.3 ms), CPU only |
 
-### Long-Term & Societal Potential
-- Establishes a scalable framework for **"Digital Guardian Banking"**, aligning with RBI Digital Payment Guidelines and contributing real-time threat intelligence to national portals like **I4C (1930 Helpline)** and DoT **Chakshu**.
+> *Footnote: Measured on our own corpus. Real-world validation is the next step.*
 
 ---
 
-## Slide 12: Research and References
+## Slide 11: Feasibility and Viability
 
-### Existing Solutions & Research Gaps
-1. **Crowdsourced Reputation Engines (Truecaller):** Suffer from cold-start latency; blind to message body context and incapable of pausing payment execution.
-2. **Transaction Monitoring Systems (Traditional Banking Rule Engines):** Operate at the central core banking level without contextual visibility into the social engineering chat occurring on WhatsApp.
-3. **Stand-alone LLM Chatbots:** Vulnerable to prompt injection, high network latency ($>1.5\text{s}$), and hallucinated risk ratings.
+- **Technical, Data & Implementation:** Open-source CPU-only stack (~0.09 s training time, working prototype), self-generated corpora + Twilio sandbox (no real customer data needed), 4-person layered team with test coverage across guard, risk engine, extractor, and red-team cases.
+- **Scalability:** Stateless FastAPI workers, in-memory blocklist, SQLite → Postgres migration.
 
-### Proposed Differentiation
-- **SafeLoop bridges the gap** between communication channels (WhatsApp) and payment rails (UPI) via an out-of-band **Two-Key Cryptographic Escrow Guard** and **Active Learning Community Immunity**.
+| Challenge | Mitigation |
+| :--- | :--- |
+| Friction for seniors | Trusted payees pass with zero prompts |
+| Family unreachable | Second contact; the hold never auto-releases |
+| LLM errors or tricks | Decision in code; LLM advisory only |
+| Real payment rails | Needs a bank/UPI partner; `/risk-check` is the integration point |
+| Sandbox limits | Needs an approved WhatsApp Business number |
+| Real emergency delayed | Short hold plus a `"CALL HER"` shortcut |
 
-### References & Citations
-1. **Ministry of Home Affairs (MHA) & I4C Reports (2024):** National Cybercrime Threat Report on "Digital Arrests", illegal SIM farms, and overseas call-center syndicates.
-2. **Reserve Bank of India (RBI) Master Direction on Digital Payment Security (2021/2024):** Guidelines on cooling-off periods, velocity anomaly detection, and beneficiary verification.
-3. **DoT Chakshu Portal & Sanchar Saathi Initiative:** Telecommunications security framework for reporting fraudulent handles and numbers.
-4. **Scikit-Learn Platt Scaling Research:** Probability calibration in Support Vector Machines for high-stakes decision boundaries.
-5. **OpenAI Whisper Multilingual Speech Recognition:** Robust zero-shot transcription across accented regional Indian speech patterns.
+---
+
+## Slide 12: Impact and Benefits
+
+- **Beneficiaries:** seniors, their families, banks, and police cyber cells.
+- **Immediate impact:** a pause and a second approver at the exact moment of panic.
+- **Measurable benefits (own tests):** 100% zero-day detection vs 14.3% caller-ID baseline (`n=10`), 99.70% held-out accuracy (0.28% FPR), <15 ms CPU decision latency, 11/11 red-team attacks neutralized.
+- **Societal, economic & long-term potential:** fewer pension/savings losses, lower `1930` helpline load, earlier mule detection supporting I4C Suspect Registry, bank/UPI partner integration, approved WhatsApp Business number, SMS/IVR for feature phones, anonymised feeds to national portals.
+
+---
+
+## Slide 13: Research and References
+
+- **Existing solutions:** Truecaller Scam Checker, Chakshu / Sanchar Saathi, `1930` / `cybercrime.gov.in`, RBI MuleHunter.AI.
+- **Gaps & Differentiation:** Existing tools act after the fact or rely on crowd reputation, miss Indian-language content, don't hold payments, and isolate bank-side mule detection from victim chats. SafeLoop closes the loop (`WhatsApp → hold → blocklist → mule graph`) with a two-key design resilient even to cloned voices.
+
+### References
+
+1. **Lok Sabha reply, MoS Home Affairs:** Cyber-fraud losses of ₹22,845 Cr in 2024 (up 206% from ₹7,465 Cr in 2023) — Digital Sansad: <https://sansad.in/ls> | NCRP: <https://cybercrime.gov.in>
+2. **Lok Sabha reply (MHA/I4C):** ₹1,935 Cr lost to "digital arrest" scams in 2024 — Digital Sansad: <https://sansad.in/ls> | NCRP: <https://cybercrime.gov.in>
+3. **PIB / MHA Press Release:** I4C blocking WhatsApp and Skype accounts used in digital arrest (`PRID=2110809`) — <https://pib.gov.in/PressReleasePage.aspx?PRID=2110809>
+4. **Reserve Bank of India (RBI):** *Master Direction on Digital Payment Security Controls* (`RBI/2020-21/74`) — <https://www.rbi.org.in/>
+5. **Department of Telecommunications (DoT):** *Chakshu / Sanchar Saathi* — <https://sancharsaathi.gov.in/>
+6. **scikit-learn Documentation:** *Probability Calibration* — <https://scikit-learn.org/stable/modules/calibration.html>
+7. **Radford et al. (2022):** *Robust Speech Recognition via Large-Scale Weak Supervision* (Whisper) — <https://arxiv.org/abs/2212.04356>
