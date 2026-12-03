@@ -29,7 +29,7 @@
 
 | Role | Name | College | Email |
 | :--- | :--- | :--- | :--- |
-| **Team Leader** | Aiman N | College of Engineering Guindy, Anna University | … |
+| **Member 1** | Aiman N | College of Engineering Guindy, Anna University | … |
 | **Member 2** | Geerthiga M | College of Engineering Guindy, Anna University | … |
 | **Member 3** | Monica G | College of Engineering Guindy, Anna University | … |
 | **Member 4** | Arun S | College of Engineering Guindy, Anna University | … |
